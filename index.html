@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>코딩 입문 및 실무 활용 학기말 프로젝트 포털</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #047857; /* Emerald Green */
+            --secondary-color: #F59E0B; /* Yellow */
+            --background-color: #F4FBF7;
+            --text-color: #1F2937;
+            --border-color: #E5E7EB;
+            --container-bg: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .hub-container {
+            max-width: 800px;
+            width: 100%;
+            background-color: var(--container-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(4, 120, 87, 0.05);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .university-badge {
+            display: inline-block;
+            background-color: #ECFDF5;
+            color: var(--primary-color);
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 50px;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 26px;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #4B5563;
+            margin-bottom: 35px;
+        }
+
+        .project-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .project-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: left;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--border-color);
+            transition: background-color 0.3s ease;
+        }
+
+        .card-p1::before {
+            background-color: #3B82F6; /* Blue for GPA */
+        }
+
+        .card-p2::before {
+            background-color: var(--primary-color); /* Green for Sandwich */
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.05);
+            border-color: #D1D5DB;
+        }
+
+        .card-p1:hover {
+            border-color: #93C5FD;
+        }
+
+        .card-p2:hover {
+            border-color: #A7F3D0;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 12px;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: #6B7280;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            min-height: 45px;
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 18px;
+            font-size: 13.5px;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            width: fit-content;
+        }
+
+        .btn-p1 {
+            background-color: #EFF6FF;
+            color: #2563EB;
+        }
+
+        .card-p1:hover .btn-p1 {
+            background-color: #2563EB;
+            color: #FFFFFF;
+        }
+
+        .btn-p2 {
+            background-color: #ECFDF5;
+            color: var(--primary-color);
+        }
+
+        .card-p2:hover .btn-p2 {
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+        }
+
+        .footer {
+            font-size: 12px;
+            color: #9CA3AF;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="hub-container">
+        <div class="university-badge">교육콘텐츠 개발 학점교류 교과목</div>
+        <h1>학기말 최종 코딩 프로젝트 포털</h1>
+        <p class="subtitle">배운 지식과 AI 협업을 통해 스스로 완성해 나가는 두 개의 프로젝트 안내 지침서입니다.</p>
+
+        <div class="project-cards">
+            <!-- 프로젝트 1 카드 -->
+            <div class="card card-p1" onclick="location.href='Project_1_Instruction.html'">
+                <div>
+                    <div class="card-title">📝 프로젝트 1 지침서</div>
+                    <div class="card-desc">성적 관리 및 GPA 계산기 개발 과제입니다. 엑셀 수식형 및 VBA 매크로 기반 솔루션을 각각 제작합니다.</div>
+                </div>
+                <a href="Project_1_Instruction.html" class="btn-link btn-p1">지침서 바로가기 →</a>
+            </div>
+
+            <!-- 프로젝트 2 카드 -->
+            <div class="card card-p2" onclick="location.href='Project_2_Instruction.html'">
+                <div>
+                    <div class="card-title">🥪 프로젝트 2 지침서</div>
+                    <div class="card-desc">샌드위치 가맹점 매출액 실시간 연산 및 본사 SCM 재고 상태 관리, 동적 요약 대시보드를 매크로로 개발합니다.</div>
+                </div>
+                <a href="Project_2_Instruction.html" class="btn-link btn-p2">지침서 바로가기 →</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            © 2026 전북권역 원격수업 학점교류 교육과정. All rights reserved.
+        </div>
+    </div>
+</body>
+</html>
