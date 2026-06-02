@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학기말 프로젝트 1: 성적 관리 및 GPA 계산기 개발 지침서</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #794E1F;
+            --secondary-color: #B6752E;
+            --background-color: #FAF8F5;
+            --container-bg: #FFFFFF;
+            --text-color: #333333;
+            --border-color: #E2DCD5;
+            --header-bg: #F5EFEB;
+            --hover-bg: #FDFBF7;
+        }
+
+        body {
+            font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--container-bg);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 10px;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .notice-box {
+            background-color: #FAF4EE;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+
+        .notice-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 14.5px;
+        }
+
+        .submit-box {
+            background-color: #F0FDF4; /* Soft Green tint */
+            border: 1.5px dashed #10B981;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+
+        .submit-title {
+            font-weight: 700;
+            color: #065F46;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            font-size: 13px;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: var(--header-bg);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 0 0 15px 0;
+        }
+
+        li {
+            margin-bottom: 6px;
+            font-size: 13.5px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            font-size: 10px;
+            font-weight: 600;
+            border-radius: 4px;
+            margin-left: 6px;
+        }
+
+        .badge-formula {
+            background-color: #E3F2FD;
+            color: #1E88E5;
+        }
+
+        .badge-vba {
+            background-color: #E8F5E9;
+            color: #43A047;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary-color);
+            color: #FFFFFF !important;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 8px;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-1px);
+        }
+
+        .download-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>학기말 프로젝트 1: 성적 관리 및 GPA 계산기 개발 지침서</h1>
+        
+        <div class="notice-box">
+            <div class="notice-title">💡 [안내 및 격려의 글 - AI 활용 강력 권장]</div>
+            <p style="margin: 0; font-size: 13.5px; text-align: justify; line-height: 1.6;">
+                언뜻 이번 프로젝트가 어렵고 막막하게 느껴질 수 있으나, **그동안 배운 코딩 지식과 생성형 AI 및 전문 코딩 도구(예: Antigravity Codex, ChatGPT 등)를 적극적으로 활용하면 누구나 충분히 완성 가능합니다.** 
+                코딩 과정이나 매크로 구문 작성 중에 에러가 발생하거나 문법이 헷갈리는 경우, AI 도구를 적극적으로 활용하여 질문하고 힌트를 얻어 해결 코드를 설계해 보세요. 생성형 AI와 협업하여 오류를 극복하고 문제를 해결해 나가는 과정은 향후 실무 환경에서도 매우 핵심적인 디지털 역량입니다. 배운 지식과 도구들을 조화롭게 활용해 자신 있게 프로젝트를 완수해 보기를 강력히 권장합니다!
+            </p>
+        </div>
+
+        <p>본 프로젝트는 성적 원점수(D열)를 입력했을 때 등급과 평점, 그리고 대시보드의 요약 학점 수치들이 실시간으로 자동 연계되어 작동하는 계산기를 제작하는 과제입니다. 배포된 템플릿 파일에서 실습 계산 영역(점수 입력에 따른 성적, 평점 연산 및 요약 영역)을 완성해 제출해 주십시오.</p>
+
+        <h2>1. 배포 및 최종 제출 파일 명세</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 25%;">구분</th>
+                    <th style="width: 35%;">파일명</th>
+                    <th style="width: 40%;">요구사항</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>배포용 템플릿</strong></td>
+                    <td style="text-align: center;">
+                        <code>gpa_calculator_template.xlsx</code><br>
+                        <a href="gpa_calculator_template.xlsx" class="download-btn" download>📥 템플릿 다운로드</a>
+                    </td>
+                    <td>과목명, 이수구분, 학점이 pre-filled 형태로 입력되어 다운로드받는 기본 파일</td>
+                </tr>
+                <tr>
+                    <td><strong>과제 A 제출 <span class="badge badge-formula">수식</span></strong></td>
+                    <td><code>gpa_calculator.xlsx</code></td>
+                    <td>배포용 템플릿을 복사하여 순수 엑셀 수식(Nested IF, SUMPRODUCT 등)만을 기입해 완성한 파일</td>
+                </tr>
+                <tr>
+                    <td><strong>과제 B 제출 <span class="badge badge-vba">매크로</span></strong></td>
+                    <td><code>gpa_calculator_macro.xlsm</code></td>
+                    <td>배포용 템플릿을 복사하여 셀 수식을 전혀 쓰지 않고 오직 VBA 이벤트 매크로만 작성해 자동화한 파일</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>2. 평점 변환 기준 표</h2>
+        <p>원점수에 맞춰 성적(등급) 및 평점(실수값)으로 변환할 때 사용하는 환산 기준표입니다.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>원점수 범위</th>
+                    <th>성적(등급)</th>
+                    <th>평점</th>
+                    <th>원점수 범위</th>
+                    <th>성적(등급)</th>
+                    <th>평점</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>95점 이상</td><td>A+</td><td>4.5</td><td>75점 이상 ~ 80점 미만</td><td>C+</td><td>2.5</td></tr>
+                <tr><td>90점 이상 ~ 95점 미만</td><td>A0</td><td>4.0</td><td>70점 이상 ~ 75점 미만</td><td>C0</td><td>2.0</td></tr>
+                <tr><td>85점 이상 ~ 90점 미만</td><td>B+</td><td>3.5</td><td>65점 이상 ~ 70점 미만</td><td>D+</td><td>1.5</td></tr>
+                <tr><td>80점 이상 ~ 85점 미만</td><td>B0</td><td>3.0</td><td>60점 이상 ~ 65점 미만</td><td>D0</td><td>1.0</td></tr>
+                <tr><td colspan="3">-</td><td>60점 미만</td><td>F</td><td>0.0</td></tr>
+            </tbody>
+        </table>
+
+        <h2>3. 세부 구현 요구사항</h2>
+        
+        <h3>[과제 A: 순수 엑셀 수식 기입]</h3>
+        <ul>
+            <li><strong>성적 등급 (E열)</strong>: 원점수(D열)를 참조하여 등급을 산출하는 다중 중첩 <code>IF</code> 수식을 작성합니다.</li>
+            <li><strong>실수 평점 (F열)</strong>: 등급 셀(E열)을 기반으로 평점값으로 변환하는 중첩 <code>IF</code> 또는 <code>VLOOKUP</code> 수식을 적용합니다.</li>
+            <li><strong>대시보드 영역 (I1:I4)</strong>:
+                <ul>
+                    <li><code>총 이수학점 (I1)</code>: <code>SUM(C2:C21)</code> 적용</li>
+                    <li><code>평균 평점 (I2)</code>: <code>SUMPRODUCT(C2:C21, F2:F21)/I1</code>을 활용해 가중평균 계산</li>
+                    <li><code>전공 이수 학점 (I3)</code>: <code>SUMIF(B2:B21, "전공", C2:C21)</code> 적용</li>
+                    <li><code>전공 평균 평점 (I4)</code>: 전공 과목만 필터링하여 평점과 학점의 가중평균 연산 수식 적용</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>[과제 B: VBA 매크로 코딩 기입]</h3>
+        <ul>
+            <li><strong>수식 사용 전면 금지</strong>: 성적, 평점 및 대시보드(I1:I4)를 포함하여 시트 내에 어떠한 셀 수식도 기입하지 않습니다.</li>
+            <li><strong>Worksheet_Change 이벤트 구현</strong>: D열(<code>D2:D21</code>)의 원점수 변경을 실시간 감지하여 성적(등급) 및 평점을 백그라운드에서 자동 연산해 채워줍니다.</li>
+            <li><strong>실시간 대시보드 연동</strong>: 점수 변경 시 우측 요약 대시보드(I1:I4) 수치도 백그라운드 루프로 즉시 계산해 함께 갱신시킵니다.</li>
+            <li><strong>VBA 예외 처리 필수 요건</strong>:
+                <ul>
+                    <li><strong>다중 범위(Multi-Cell) 순회</strong>: 마우스 복사/붙여넣기 및 일괄 삭제 시 런타임 에러가 발생하지 않도록 <code>For Each cell In Target</code> 루프로 변경된 범위를 순회 처리합니다.</li>
+                    <li><strong>재귀 호출 차단</strong>: 매크로가 값을 쓸 때 자기 자신을 다시 호출하는 무한 루프 폭주를 막도록 <code>Application.EnableEvents = False</code> 선언 및 연산 후 <code>True</code> 원복을 반드시 작성해야 합니다.</li>
+                    <li><strong>인코딩 정합성</strong>: 이수구분 판정 시 한글 깨짐을 원천 대처하도록 유니코드 ChrW 결합 함수(<code>ChrW(51204) & ChrW(44277)</code> = 전공)를 활용해 비교합니다.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h2>4. 최종 검증용 데이터 & Expected Output (결과 확인용)</h2>
+        <p>구현을 모두 마친 후, 아래의 원점수 데이터를 점수(D열) 컬럼에 수동으로 직접 복사해 넣어보며 대시보드의 최종 요약 수치 정답과 완벽히 일치하는지 자가 검증을 진행하십시오.</p>
+        
+        <div style="display: flex; gap: 20px;">
+            <table style="width: 50%; margin: 0;">
+                <thead>
+                    <tr>
+                        <th>과목명</th>
+                        <th>검증 원점수 입력값 (D열)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>대학영어</td><td><strong>86</strong></td></tr>
+                    <tr><td>미적분학</td><td><strong>91</strong></td></tr>
+                    <tr><td>프로그래밍</td><td><strong>95</strong></td></tr>
+                    <tr><td>창의적설계</td><td><strong>92</strong></td></tr>
+                    <tr><td>일반물리</td><td><strong>93</strong></td></tr>
+                    <tr><td>유체역학</td><td><strong>88</strong></td></tr>
+                    <tr><td>열역학</td><td><strong>82</strong></td></tr>
+                    <tr><td>재료역학</td><td><strong>90</strong></td></tr>
+                    <tr><td>동역학</td><td><strong>76</strong></td></tr>
+                    <tr><td>기계제도</td><td><strong>85</strong></td></tr>
+                    <tr><td>수치해석</td><td><strong>94</strong></td></tr>
+                    <tr><td>선형대수학</td><td><strong>89</strong></td></tr>
+                    <tr><td>통계학개론</td><td><strong>80</strong></td></tr>
+                    <tr><td>경제의 이해</td><td><strong>95</strong></td></tr>
+                    <tr><td>한국사의 이해</td><td><strong>87</strong></td></tr>
+                    <tr><td>기술경영</td><td><strong>91</strong></td></tr>
+                    <tr><td>CAD 실습</td><td><strong>96</strong></td></tr>
+                    <tr><td>제어공학</td><td><strong>83</strong></td></tr>
+                    <tr><td>열전달</td><td><strong>79</strong></td></tr>
+                    <tr><td>인공지능 입문</td><td><strong>92</strong></td></tr>
+                </tbody>
+            </table>
+
+            <table style="width: 50%; margin: 0;">
+                <thead>
+                    <tr>
+                        <th>대시보드 지표 (H열)</th>
+                        <th>최종 연산 결과값 (I열)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="height: 40px;"><td colspan="2" style="background-color: var(--header-bg); font-weight: bold; color: var(--primary-color);">대시보드 Expected Output</td></tr>
+                    <tr>
+                        <td><strong>총 이수학점 (I1)</strong></td>
+                        <td style="font-weight: 700; color: var(--primary-color);">56 학점</td>
+                    </tr>
+                    <tr>
+                        <td><strong>평균 평점 (I2)</strong></td>
+                        <td style="font-weight: 700;">3.63</td>
+                    </tr>
+                    <tr>
+                        <td><strong>전공 이수 학점 (I3)</strong></td>
+                        <td style="font-weight: 700;">34 학점</td>
+                    </tr>
+                    <tr>
+                        <td><strong>전공 평균 평점 (I4)</strong></td>
+                        <td style="font-weight: 700;">3.57</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="submit-box">
+            <div class="submit-title">📝 [최종 제출 안내 - What to Submit]</div>
+            <p style="font-size: 13.5px; margin: 0 0 12px 0; line-height: 1.6;">
+                학생 여러분은 과제 완료 후 아래의 <strong>두 가지 파일</strong>을 최종 제출해야 합니다. 평가와 자동 채점 시스템의 정확성을 위해 매우 중요한 사항이므로 아래 조건을 반드시 지켜 제출해 주십시오.
+            </p>
+            <ul style="margin: 0 0 15px 0; padding-left: 20px; font-size: 13px; line-height: 1.6;">
+                <li><strong>제출 파일 1</strong>: <code>gpa_calculator.xlsx</code> (과제 A: 순수 엑셀 수식 기입 파일)</li>
+                <li><strong>제출 파일 2</strong>: <code>gpa_calculator_macro.xlsm</code> (과제 B: VBA 매크로 코딩 기입 파일, <strong>반드시 매크로 통합 문서인 .xlsm 형식으로 저장하여 제출!</strong>)</li>
+            </ul>
+            <p style="font-size: 13px; margin: 10px 0 0 0; line-height: 1.6; color: #065F46; font-weight: 500;">
+                ⚠️ <strong>매우 중요한 제출 주의사항 (필독):</strong><br>
+                자동 채점 시스템은 새로운 성적 원점수들을 여러분이 제출한 파일에 입력하여 결과를 채점합니다. 따라서 최종 제출 시에는 <strong>반드시 점수(D열, D2:D21) 컬럼의 모든 직접 입력된 점수값들을 깨끗이 지운 완벽한 '공란(빈칸)' 상태로 저장하여 제출</strong>해 주십시오. D열을 비웠을 때 모든 연산 결과와 대시보드 지표(I1:I4)들이 에러 없이 빈 셀로 깔끔하게 정리되는지 최종 확인한 후 제출하시기 바랍니다.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
